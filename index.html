@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanca Artho - Co-assist Virtual Financial Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #E0F2FE 0%, #F0FDF4 100%);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .how-it-works-step {
+            position: relative;
+        }
+        
+        .how-it-works-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -50px;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: #3B82F6;
+        }
+        
+        @media (max-width: 768px) {
+            .how-it-works-step:not(:last-child):after {
+                left: 30px;
+                top: 60px;
+                bottom: auto;
+                width: 40px;
+                height: 2px;
+            }
+        }
+        
+        .testimonial-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .team-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">KA</div>
+                <span class="text-xl font-bold text-dark">Kanca Artho</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#tentang" class="text-gray-600 hover:text-primary transition">Tentang</a>
+                <a href="#fitur" class="text-gray-600 hover:text-primary transition">Fitur</a>
+                <a href="#cara-kerja" class="text-gray-600 hover:text-primary transition">Cara Kerja</a>
+                <a href="#manfaat" class="text-gray-600 hover:text-primary transition">Manfaat</a>
+                <a href="#tim" class="text-gray-600 hover:text-primary transition">Tim</a>
+            </nav>
+            <a href="#cta" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition shadow-sm">Coba Sekarang</a>
+            <button class="md:hidden text-gray-600" id="mobile-menu-button">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white w-full px-4 py-3 shadow-md" id="mobile-menu">
+            <div class="flex flex-col space-y-3">
+                <a href="#tentang" class="text-gray-600 hover:text-primary transition py-2">Tentang</a>
+                <a href="#fitur" class="text-gray-600 hover:text-primary transition py-2">Fitur</a>
+                <a href="#cara-kerja" class="text-gray-600 hover:text-primary transition py-2">Cara Kerja</a>
+                <a href="#manfaat" class="text-gray-600 hover:text-primary transition py-2">Manfaat</a>
+                <a href="#tim" class="text-gray-600 hover:text-primary transition py-2">Tim</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient py-16 md:py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold text-dark mb-4">Kanca Artho</h1>
+                <h2 class="text-xl md:text-2xl text-primary font-semibold mb-6">Co-assist Virtual Financial Planner</h2>
+                <p class="text-gray-600 mb-8 text-lg">
+                    Solusi perencanaan keuangan yang mudah dan menyenangkan untuk remaja dan dewasa muda. Kanca Artho membantu kamu mengelola uang dengan lebih baik tanpa ribet!
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                    <a href="#cta" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition shadow-md text-center font-medium">
+                        Coba Sekarang
+                    </a>
+                    <a href="#fitur" class="border border-primary text-primary px-6 py-3 rounded-lg hover:bg-blue-50 transition text-center font-medium">
+                        Pelajari Fitur
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-96 bg-white rounded-2xl shadow-xl border-8 border-gray-800 overflow-hidden">
+                        <div class="h-8 bg-gray-800 flex items-center justify-start px-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500 mr-1"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500 mr-1"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="h-full p-4 bg-gray-100">
+                            <div class="bg-white rounded-lg p-3 mb-3 shadow-sm">
+                                <p class="text-sm">Halo! Aku Kanca Artho, asisten keuangan digitalmu. Aku bisa bantu kamu mengelola uang dengan lebih baik. Yuk mulai dengan menceritakan tujuan finansialmu!</p>
+                            </div>
+                            <div class="flex justify-end mb-3">
+                                <div class="bg-primary text-white rounded-lg p-3 max-w-xs">
+                                    <p class="text-sm">Aku ingin bisa menabung untuk beli laptop baru dalam 6 bulan</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm">
+                                <p class="text-sm">Oke! Untuk mencapai itu, kamu perlu menabung sekitar Rp1.000.000 per bulan. Aku bisa bantu memantau pengeluaranmu dan memberi saran. Mau upload struk belanja terakhirmu?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-white p-3 rounded-full shadow-lg">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="w-10 h-10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Kenapa Kanca Artho Dibuat?</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <div class="bg-gray-100 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-dark mb-4">Masalah Literasi Finansial di Indonesia</h3>
+                        <p class="text-gray-600 mb-4">
+                            Survei OJK tahun 2022 menunjukkan hanya 38% remaja Indonesia yang memiliki pemahaman dasar tentang keuangan. Banyak yang kesulitan mengelola uang jajan, tidak tahu cara menabung efektif, dan tidak punya rencana keuangan jangka pendek.
+                        </p>
+                        <p class="text-gray-600">
+                            Tanpa pengetahuan yang cukup, generasi muda rentan terhadap masalah keuangan seperti hutang konsumtif dan gagal mencapai tujuan finansial mereka.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-dark mb-4">Solusi dari Kanca Artho</h3>
+                        <p class="text-gray-600 mb-4">
+                            Kanca Artho hadir sebagai teman virtual yang membantu kamu memahami dan mengelola keuangan dengan cara yang mudah dan menyenangkan. Kami menggunakan teknologi AI untuk memberikan saran yang personal sesuai kebutuhanmu.
+                        </p>
+                        <p class="text-gray-600">
+                            Dengan antarmuka berbasis chat yang familiar, Kanca Artho membuat perencanaan keuangan tidak lagi membosankan atau menakutkan, tapi menjadi kebiasaan yang mudah dijalani sehari-hari.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Unggulan Section -->
+    <section id="fitur" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Fitur Unggulan</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kanca Artho dilengkapi dengan berbagai fitur canggih yang membuat perencanaan keuangan menjadi lebih mudah</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fitur 1 -->
+                <div class="feature-card bg-white p-6 rounded-xl transition duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-4 text-primary">
+                        <i class="fas fa-camera-retro text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Penganalisis Foto Nota</h3>
+                    <p class="text-gray-600">
+                        Upload foto struk belanja dan biarkan Kanca Artho yang mencatat pengeluaranmu secara otomatis. Tidak perlu input manual lagi!
+                    </p>
+                </div>
+                
+                <!-- Fitur 2 -->
+                <div class="feature-card bg-white p-6 rounded-xl transition duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mb-4 text-secondary">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Pencatatan Investasi</h3>
+                    <p class="text-gray-600">
+                        Pantau perkembangan investasimu dalam satu tempat. Kanca Artho akan memberi tahu ketika ada perubahan penting.
+                    </p>
+                </div>
+                
+                <!-- Fitur 3 -->
+                <div class="feature-card bg-white p-6 rounded-xl transition duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-purple-100 rounded-full flex items-center justify-center mb-4 text-purple-500">
+                        <i class="fas fa-search-dollar text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Analisis Pengeluaran</h3>
+                    <p class="text-gray-600">
+                        Dapatkan insight pola pengeluaranmu. Kanca Artho akan menunjukkan di mana kamu bisa berhemat tanpa mengurangi kualitas hidup.
+                    </p>
+                </div>
+                
+                <!-- Fitur 4 -->
+                <div class="feature-card bg-white p-6 rounded-xl transition duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center mb-4 text-yellow-500">
+                        <i class="fas fa-comment-dots text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Saran Personal</h3>
+                    <p class="text-gray-600">
+                        Rekomendasi keuangan yang disesuaikan dengan profil dan tujuanmu. Seperti punya financial planner pribadi!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cara Kerja Section -->
+    <section id="cara-kerja" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Cara Kerja Kanca Artho</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hanya dengan 3 langkah sederhana, kamu bisa mulai mengontrol keuanganmu dengan lebih baik</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start space-y-12 md:space-y-0">
+                <!-- Langkah 1 -->
+                <div class="how-it-works-step md:w-1/4 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4">1</div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Mulai Chat</h3>
+                    <p class="text-gray-600">
+                        Buka Kanca Artho di Telegram dan mulai percakapan. Ceritakan tujuan finansialmu atau upload foto struk belanja.
+                    </p>
+                </div>
+                
+                <!-- Langkah 2 -->
+                <div class="how-it-works-step md:w-1/4 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4">2</div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Proses AI</h3>
+                    <p class="text-gray-600">
+                        Sistem kami menganalisis data menggunakan teknologi Gemma AI yang telah disesuaikan untuk kebutuhan finansial.
+                    </p>
+                </div>
+                
+                <!-- Langkah 3 -->
+                <div class="how-it-works-step md:w-1/4 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-bold mb-4">3</div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Dapatkan Insight</h3>
+                    <p class="text-gray-600">
+                        Dalam hitungan detik, kamu mendapatkan analisis dan saran yang bisa langsung diaplikasikan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manfaat Section -->
+    <section id="manfaat" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Manfaat Menggunakan Kanca Artho</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 text-primary">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Literasi Finansial</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Tingkatkan pemahamanmu tentang keuangan secara bertahap dengan penjelasan yang mudah dimengerti.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-4 text-secondary">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Capai Tujuan</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Wujudkan impianmu seperti membeli laptop, liburan, atau memulai bisnis dengan rencana yang jelas.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4 text-purple-500">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Hidup Tenang</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Kurangi kecemasan tentang uang karena kamu tahu persis kondisi keuanganmu dan punya rencana.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-4 text-yellow-500">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Hemat Waktu</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Tidak perlu repot menghitung manual atau buka banyak aplikasi, semua dalam satu tempat.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4 text-red-500">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Privasi Terjaga</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Data keuanganmu aman karena kami menggunakan enkripsi dan tidak membagikan informasi ke pihak lain.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center mr-4 text-indigo-500">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Gratis Selamanya</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Nikmati semua fitur dasar tanpa biaya. Kami percaya literasi finansial harus bisa diakses semua orang.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Apa Kata Mereka?</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Pengalaman nyata dari pengguna Kanca Artho</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Dewi S.</h4>
+                            <p class="text-gray-500 text-sm">Mahasiswa, 20 tahun</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Sejak pakai Kanca Artho, aku jadi lebih sadar ke mana uang jajanku pergi. Sekarang bisa nabung buat beli laptop tanpa harus mengurangi jajan kopi!"
+                    </p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Rizky P.</h4>
+                            <p class="text-gray-500 text-sm">Freelancer, 23 tahun</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Sebagai freelancer, penghasilan tidak tetap bikin pusing. Kanca Artho bantu atur cash flow dan ingetin bayar tagihan. Sekarang nggak pernah telat bayar lagi!"
+                    </p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Siti M.</h4>
+                            <p class="text-gray-500 text-sm">Karyawan, 25 tahun</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Aku selalu berpikir mengatur uang itu ribet. Ternyata dengan Kanca Artho semudah chat teman! Sekarang udah punya dana darurat 3 bulan gaji."
+                    </p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Siap Mengubah Cara Kamu Mengelola Uang?</h2>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">
+                Bergabunglah dengan ribuan anak muda Indonesia yang sudah mengambil kendali atas keuangan mereka bersama Kanca Artho.
+            </p>
+            <a href="https://t.me/KancaArthoBot" target="_blank" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold inline-block hover:bg-gray-100 transition shadow-lg">
+                Mulai Sekarang di Telegram
+            </a>
+            <p class="mt-4 text-blue-100">
+                Gratis selamanya • Tidak perlu download • Tanpa iklan
+            </p>
+        </div>
+    </section>
+
+    <!-- Tim Section -->
+    <section id="tim" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Tim Kami</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Orang-orang di balik Kanca Artho yang berdedikasi untuk meningkatkan literasi finansial anak muda</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="team-card bg-gray-50 rounded-lg overflow-hidden text-center pb-6 transition hover:shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Team Member" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Sarah Wijaya</h3>
+                    <p class="text-gray-500">Product Manager</p>
+                    <div class="flex justify-center space-x-3 mt-3">
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card bg-gray-50 rounded-lg overflow-hidden text-center pb-6 transition hover:shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Team Member" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Budi Santoso</h3>
+                    <p class="text-gray-500">AI Engineer</p>
+                    <div class="flex justify-center space-x-3 mt-3">
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card bg-gray-50 rounded-lg overflow-hidden text-center pb-6 transition hover:shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Team Member" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Dina Permata</h3>
+                    <p class="text-gray-500">UX Designer</p>
+                    <div class="flex justify-center space-x-3 mt-3">
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-dribbble"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card bg-gray-50 rounded-lg overflow-hidden text-center pb-6 transition hover:shadow-md">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Team Member" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Rizal F.</h3>
+                    <p class="text-gray-500">Financial Expert</p>
+                    <div class="flex justify-center space-x-3 mt-3">
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl">KA</div>
+                        <span class="text-xl font-bold text-dark">Kanca Artho</span>
+                    </div>
+                    <p class="text-gray-600">Co-assist Virtual Financial Planner untuk Generasi Muda Indonesia</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="mailto:hello@kancaartho.id" class="text-gray-600 hover:text-primary transition">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-6 bg-dark text-gray-300">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2023 Kanca Artho. All rights reserved.</p>
+            <p class="mt-2">Dibuat dengan <i class="fas fa-heart text-red-400"></i> untuk masa depan finansial yang lebih baik</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
